@@ -1,0 +1,259 @@
+<br><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somewhere in Time — December 31</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f4ecd8;--paper:#fbf6e9;--ink:#3b2a1a;--gold:#a8864a;--wax:#7a1f1f;--line:#d9ccaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;min-height:100vh}
+h1,h2,h3{font-weight:500;margin:.2em 0}
+.hand{font-family:'Caveat','Segoe Script',cursive}
+main{max-width:860px;margin:0 auto;padding:24px 18px 80px}
+nav{display:flex;gap:14px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 18px;flex-wrap:wrap}
+nav a,button{font:inherit;cursor:pointer}
+button,.btn{background:var(--ink);color:var(--paper);border:0;padding:9px 20px;border-radius:2px;letter-spacing:.04em}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+button:disabled{opacity:.4;cursor:not-allowed}
+input,textarea,select{font:inherit;background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:9px 11px;width:100%;border-radius:2px}
+textarea{min-height:340px;line-height:1.7;resize:vertical}
+.center{text-align:center}
+.hero{padding-top:6vh}
+.hero h1{font-size:clamp(2.4rem,8vw,4.2rem);letter-spacing:.03em}
+.tag{font-style:italic;color:var(--gold);font-size:1.3rem}
+.count{display:flex;gap:16px;justify-content:center;margin:26px 0;flex-wrap:wrap}
+.count div{border:1px solid var(--gold);padding:10px 16px;min-width:76px;background:var(--paper)}
+.count b{display:block;font-size:2rem;font-weight:500}
+.count small{letter-spacing:.15em;text-transform:uppercase;font-size:.65rem}
+.env{width:270px;height:180px;margin:30px auto 10px;position:relative;cursor:pointer;perspective:700px}
+.env .body{position:absolute;inset:0;background:#e9dcb8;border:1px solid var(--gold);box-shadow:0 8px 20px #3b2a1a33}
+.env .flap{position:absolute;left:0;right:0;top:0;height:92px;background:#dccb9f;border:1px solid var(--gold);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s}
+.env.open .flap{transform:rotateX(180deg)}
+.env .seal{position:absolute;left:50%;top:78px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b04040,var(--wax));box-shadow:0 2px 5px #0006;z-index:2;transition:opacity .5s}
+.env.open .seal{opacity:0}
+.card{background:var(--paper);border:1px solid var(--line);padding:18px 22px;margin:14px 0;box-shadow:0 2px 8px #3b2a1a14}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 180px}
+.row>button{flex:0 0 auto}
+.badge{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--gold);padding:2px 8px;color:var(--gold)}
+.badge.Opened{background:var(--gold);color:var(--paper)}
+.muted{color:#7d6a52;font-size:.9rem}
+.sheet{background:var(--paper);width:100%;max-width:794px;min-height:1000px;margin:20px auto;padding:78px 72px;border:1px solid var(--line);box-shadow:0 10px 30px #3b2a1a2a;position:relative;line-height:1.85}
+.sheet.t1{outline:2px double var(--gold);outline-offset:-26px}
+.sheet.t2{background:linear-gradient(#fbf6e9,#f2e8cc)}
+.sheet.t3{background:repeating-linear-gradient(#fbf6e9 0 33px,#e6dbbb 33px 34px);background-position:0 60px}
+.sheet h2{font-family:'Caveat',cursive;font-size:2.4rem;color:var(--wax);text-align:center}
+.sheet .date{text-align:center;color:var(--gold);letter-spacing:.2em;font-size:.8rem;text-transform:uppercase;margin-bottom:34px}
+.sheet .txt{white-space:pre-wrap;word-wrap:break-word}
+.sheet .sig{text-align:right;margin-top:40px;font-size:1.6rem}
+.modal{position:fixed;inset:0;background:#2a1c10cc;display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+.modal.on{display:flex}
+.modal .box{background:var(--paper);padding:30px;max-width:420px;text-align:center;border:1px solid var(--gold)}
+.waxbig{width:96px;height:96px;border-radius:50%;margin:10px auto;background:radial-gradient(circle at 35% 30%,#b04040,var(--wax));box-shadow:0 4px 10px #0007;color:#e8c98a;display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-size:2rem;animation:stamp .6s ease-out}
+@keyframes stamp{0%{transform:scale(2.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.warn{background:#f3e3b8;border-left:3px solid var(--gold);padding:8px 12px;font-size:.9rem}
+.err{color:var(--wax)}
+@media(max-width:600px){.sheet{padding:44px 26px;min-height:0}.sheet.t1{outline-offset:-12px}}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body *{visibility:hidden}
+  .sheet,.sheet *{visibility:visible}
+  .sheet{position:absolute;left:0;top:0;width:210mm;max-width:none;min-height:297mm;margin:0;box-shadow:none;border:0;padding:24mm 22mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+<main id="app"></main>
+<div class="modal" id="modal"><div class="box" id="modalbox"></div></div>
+<script type="module">
+import {initializeApp} from "https://www\.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www\.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,getDocs,setDoc,updateDoc,writeBatch,query,where,serverTimestamp,Timestamp} from "https://www\.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyB4B_q7FKzED2ngs8MtwAGALeXaqSIOGbI",authDomain:"letter-34d02.firebaseapp.com",projectId:"letter-34d02",storageBucket:"letter-34d02.firebasestorage.app",messagingSenderId:"1094893078868",appId:"1:1094893078868:web:75c1f5225849d6b629a0c1"};
+const IST=5.5*3600e3, fb=initializeApp(firebaseConfig), fauth=getAuth(fb), fs=getFirestore(fb);
+let db={letters:[]}, me=null, meId=null, offset=0, timeOk=false, view='home', current=null, tick;
+const ts=v=>v&&v.toMillis?v.toMillis():v;
+async function loadLetters(){
+  const m=new Map();
+  for(const q of [query(collection(fs,'letters_dec31'),where('status','==','sealed')),query(collection(fs,'letters_dec31'),where('ownerId','==',meId))])
+    (await getDocs(q)).docs.forEach(d=>{const v=d.data();m.set(d.id,{id:d.id,ownerId:v.ownerId,owner:v.ownerName,year:v.year,title:v.title,text:'',tpl:'t1',status:v.status,created:ts(v.createdAt),sealed:ts(v.sealedAt),opening:ts(v.openingAt)})});
+  const L=[...m.values()];
+  await Promise.all(L.filter(l=>(l.status==='draft'&&l.ownerId===meId)||(l.status==='sealed'&&now()>=l.opening)).map(async l=>{
+    try{const b=await getDoc(doc(fs,'bodies_dec31',l.id));if(b.exists()){l.text=b.data().text||'';l.tpl=b.data().tpl||'t1'}}catch(e){}}));
+  db.letters=L;
+}
+const $=s=>document.querySelector(s);
+const now=()=>Date.now()+offset;
+const openingFor=y=>Date.UTC(y+1,11,31)-IST;
+const nextDec31=()=>{const y=new Date(now()+IST).getUTCFullYear();let t=Date.UTC(y,11,31)-IST;return t<=now()?Date.UTC(y+1,11,31)-IST:t};
+const fmt=ms=>new Date(ms).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'long',year:'numeric'});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+async function syncTime(){
+  try{const r=await fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'});const d=r.headers.get('Date');if(d){offset=new Date(d).getTime()-Date.now();timeOk=true;return}}catch(e){}
+  timeOk=false;
+}
+async function syncServer(){
+  try{const t0=Date.now(),r=doc(fs,'ping_dec31',meId);await setDoc(r,{t:serverTimestamp()});const x=await getDoc(r);offset=x.data().t.toMillis()-(t0+Date.now())/2;timeOk=true}catch(e){}
+}
+function status(l){ if(l.status==='draft')return 'Draft'; return now()>=l.opening?'Opened':'Locked' }
+function renderNav(){
+  const n=$('#nav');n.className='';n.innerHTML='';
+  const bar=el('nav');
+  const t=el('a','hand','Somewhere in Time · 31 Dec');t.style.fontSize='1.7rem';t.style.cursor='pointer';t.onclick=()=>go('home');bar.append(t);
+  const r=el('div','row');r.style.flex='0 1 auto';
+  if(me){
+    [['Archive','archive'],['My letter','write']].forEach(([a,b])=>{const x=el('button','ghost',a);x.onclick=()=>{current=null;go(b)};r.append(x)});
+    const o=el('button','ghost','Sign out '+me);o.onclick=async()=>{await signOut(fauth);me=meId=null;go('home')};r.append(o);
+  } else {const x=el('button',null,'Enter the vault');x.onclick=()=>go('auth');r.append(x)}
+  bar.append(r);n.append(bar);
+}
+function go(v){view=v;clearInterval(tick);renderNav();const a=$('#app');a.innerHTML='';({home,auth,write,archive,read}[v])(a);window.scrollTo(0,0)}
+function home(a){
+  const h=el('div','hero center');
+  h.innerHTML='<h1>Somewhere in Time</h1><p class="tag">Some words deserve to wait.</p><div class="env" id="env"><div class="body"></div><div class="flap"></div><div class="seal"></div></div><p class="muted">Tap the envelope</p><div class="count" id="count"></div>';
+  const p=el('p',null,'Two people write letters to their future selves, seal them, and open them together every December 31. Letters sealed in one year open on December 31 of the next, at midnight, India time.');
+  p.style.maxWidth='560px';p.style.margin='0 auto 24px';h.append(p);
+  if(!timeOk){const w=el('div','warn','Could not reach a server clock, so the device clock is being used. Locks are less trustworthy until the connection is restored.');h.append(w)}
+  const b=el('button',null,me?'Open the archive':'Login or register');b.onclick=()=>go(me?'archive':'auth');
+  h.append(b);const q=el('p','hand','To the people we are today, from the people we were yesterday.');q.style.fontSize='1.6rem';q.style.marginTop='50px';h.append(q);
+  a.append(h);
+  $('#env').onclick=e=>{e.currentTarget.classList.add('open');setTimeout(()=>go(me?'archive':'auth'),1100)};
+  const draw=()=>{let s=Math.max(0,nextDec31()-now())/1000;const d=[['Days',86400],['Hours',3600],['Minutes',60],['Seconds',1]].map(([l,u])=>{const v=Math.floor(s/u);s-=v*u;return `<div><b>${String(v).padStart(2,'0')}</b><small>${l}</small></div>`}).join('');$('#count').innerHTML=d};
+  draw();tick=setInterval(draw,1000);
+}
+const asMail=id=>id.trim().toLowerCase()+'@somewhereintime.app';
+function auth(a){
+  const c=el('div','card');c.style.maxWidth='420px';c.style.margin='40px auto';
+  c.innerHTML='<h2>The Vault</h2><p class="muted">Only two writers hold keys. Use your own ID and passcode.</p><p><input id="un" placeholder="Your ID (e.g. aarav)" autocapitalize="none" autocomplete="username"></p><p><input id="pw" type="password" placeholder="Passcode (6+ characters)" autocomplete="current-password"></p><p class="err" id="er"></p>';
+  const row=el('div','row'),li=el('button',null,'Login'),rg=el('button','ghost','Register');
+  const idOk=()=>/^[a-z0-9.\_-]{3,20}$/i.test($('#un').value.trim());
+  li.onclick=async()=>{if(!idOk())return $('#er').textContent='IDs use 3-20 letters, numbers, dots, dashes or underscores.';
+    try{await signInWithEmailAndPassword(fauth,asMail($('#un').value),$('#pw').value)}catch(e){return $('#er').textContent='ID or passcode not recognised.'}
+    if(!await enter())$('#er').textContent='This ID has not been invited.'};
+  rg.onclick=async()=>{if(!idOk())return $('#er').textContent='IDs use 3-20 letters, numbers, dots, dashes or underscores.';
+    const n=$('#un').value.trim();
+    try{await createUserWithEmailAndPassword(fauth,asMail(n),$('#pw').value)}
+    catch(e){return $('#er').textContent=e.code==='auth/email-already-in-use'?'That ID is already taken. Login instead.':e.code==='auth/weak-password'?'Passcode needs 6+ characters.':'Could not register: '+e.code}
+    try{await setDoc(doc(fs,'profiles',fauth.currentUser.uid),{name:n})}
+    catch(e){try{await fauth.currentUser.delete()}catch(_){}await signOut(fauth);return $('#er').textContent='This ID has not been invited.'}
+    await enter()};
+  row.append(li,rg);c.append(row);a.append(c);
+}
+/* ONLY CHANGE: don't wait for server sync or letter loading before opening the archive. */
+async function enter(){
+  const u=fauth.currentUser;
+  if(!u)return false;
+  meId=u.uid;
+  try{
+    const p=await getDoc(doc(fs,'profiles',u.uid));
+    me=p.exists()?p.data().name:u.email;
+  }catch(e){
+    await signOut(fauth);
+    meId=null;
+    return false;
+  }
+  // Run server clock sync in the background.
+  syncServer();
+  // Open archive immediately; archive() loads letters itself.
+  go('archive');
+  return true;
+}
+function autosaveHint(){const h=$('#saved');if(h){h.textContent='Draft saved '+new Date().toLocaleTimeString();}}
+const isDec31=()=>{const d=new Date(now()+IST);return d.getUTCMonth()===11&&d.getUTCDate()===31};
+const canEdit=l=>l.ownerId===meId&&l.status==='sealed'&&now()>=l.opening&&isDec31();
+async function write(a){
+  if(!me)return go('auth');
+  const y=new Date(now()+IST).getUTCFullYear();
+  let L=current?db.letters.find(x=>x.id===current&&x.ownerId===meId):db.letters.find(x=>x.ownerId===meId&&x.year===y);
+  const msg=(h,t)=>{const c=el('div','card center');c.append(el('h2',null,h),el('p',null,t));const b=el('button',null,'Back to archive');b.onclick=()=>{current=null;go('archive')};c.append(b);a.append(c)};
+  if(L&&L.status==='sealed'&&!canEdit(L))return msg('Your letter is sealed',`Your ${L.year} letter is locked until ${fmt(L.opening)}. Each writer has one letter per year, and it can be edited again on 31 December.`);
+  if(!isDec31())return msg('The writing desk is closed',`Letters can only be written, sealed or edited on 31 December. The desk opens on ${fmt(nextDec31())}.`);
+  if(!L){const id=meId+'\_'+y,b=writeBatch(fs);
+    b.set(doc(fs,'letters_dec31',id),{ownerId:meId,ownerName:me,year:y,title:'',status:'draft',createdAt:serverTimestamp(),sealedAt:null,openingAt:Timestamp.fromMillis(openingFor(y))});
+    b.set(doc(fs,'bodies_dec31',id),{text:'',tpl:'t1'});
+    try{await b.commit()}catch(e){return msg('Could not start your letter',e.message)}
+    L={id,ownerId:meId,owner:me,year:y,title:'',text:'',tpl:'t1',status:'draft',created:now(),opening:openingFor(y)};db.letters.push(L)}
+  current=L.id;const editing=L.status==='sealed';
+  const c=el('div');
+  c.innerHTML=`<h2>${editing?'Editing your letter':'Write to our future selves'}</h2><p class="muted">Writing as <b></b> · letter for ${L.year} · opens <b>${fmt(openingFor(L.year))}</b>. <span id="saved"></span></p>
+  ${editing?'<div class="warn">It is 31 December, so you may edit your letter today. Changes save as you type.</div>':''}
+  <div class="row"><input id="t" placeholder="Title of this letter"><select id="tp"><option value="t1">Border paper</option><option value="t2">Warm parchment</option><option value="t3">Ruled diary</option></select></div>
+  <p><textarea id="x" placeholder="Dear us…"></textarea></p><div class="row"><button class="ghost" id="pv">Preview</button><button id="sl">${editing?'Done':'Seal my letter'}</button></div>`;
+  c.querySelector('b').textContent=me;a.append(c);
+  $('#t').value=L.title;$('#x').value=L.text;$('#tp').value=L.tpl;
+  let tm;
+  const flush=async()=>{clearTimeout(tm);L.title=$('#t').value;L.text=$('#x').value;L.tpl=$('#tp').value;let ok=true,err='';
+    try{const b=writeBatch(fs);b.update(doc(fs,'letters_dec31',L.id),{title:L.title});b.set(doc(fs,'bodies_dec31',L.id),{text:L.text,tpl:L.tpl});await b.commit()}catch(e){ok=false;err=e.message}
+    const h=$('#saved');if(h)h.textContent=ok?'Saved '+new Date().toLocaleTimeString():'Could not save: '+err;return ok};
+  const upd=()=>{const h=$('#saved');if(h)h.textContent='Saving…';clearTimeout(tm);tm=setTimeout(flush,500)};
+  ['#t','#x','#tp'].forEach(s=>$(s).oninput=upd);
+  $('#pv').onclick=async()=>{await flush();showSheet(L,true)};
+  $('#sl').onclick=async()=>{
+    if(editing){await flush();current=null;return go('archive')}
+    if(!isDec31())return $('#saved').textContent='Sealing is only possible on 31 December.';
+    if(!$('#x').value.trim())return $('#saved').textContent='Write something first.';
+    if(!await flush())return;
+    box(`<h3>Seal this letter?</h3><p>It will be locked until <b>${fmt(openingFor(L.year))}</b>. You can edit it again on 31 December.</p><div class="row"><button class="ghost" id="no">Keep writing</button><button id="yes">Seal it</button></div>`);
+    $('#no').onclick=closeBox;
+    $('#yes').onclick=async()=>{let error=null;try{await updateDoc(doc(fs,'letters_dec31',L.id),{status:'sealed',sealedAt:serverTimestamp()})}catch(e){error=e}
+      if(error){closeBox();return $('#saved').textContent='Could not seal: '+error.message}
+      const t=L.title||'Untitled';current=null;await loadLetters();
+      box(`<div class="waxbig">S</div><h3>Sealed</h3><p>"${esc(t)}", ${L.year}</p><p class="muted">Opens ${fmt(openingFor(L.year))}</p><button id="ok">Go to archive</button>`);$('#ok').onclick=()=>{closeBox();go('archive')}}};
+}
+const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'\&','<':'<','>':'>','"':'\"'}[m]));
+function box(h){$('#modalbox').innerHTML=h;$('#modal').classList.add('on')}
+function closeBox(){$('#modal').classList.remove('on')}
+function showSheet(L,preview){
+  const bx=$('#modalbox');bx.parentElement.classList.add('on');bx.style.maxWidth='860px';bx.style.maxHeight='90vh';bx.style.overflow='auto';bx.style.width='100%';
+  bx.innerHTML='';const s=sheet(L);bx.append(s);
+  const r=el('div','row');const cl=el('button','ghost','Close');cl.onclick=()=>{closeBox();bx.style.maxWidth='';bx.style.maxHeight='';bx.style.width=''};r.append(cl);bx.append(r);
+}
+function sheet(L){
+  const s=el('div','sheet '+(L.tpl||'t1'));
+  s.append(el('h2',null,L.title||'Untitled'));
+  s.append(el('div','date',`Written ${fmt(L.created)}  ·  ${L.year}`));
+  s.append(el('div','txt',L.text));
+  s.append(el('div','sig hand','— '+L.owner));
+  return s;
+}
+async function archive(a){
+  if(!me)return go('auth');
+  await loadLetters();
+  a.append(el('h2',null,'The Archive'));
+  const yy=new Date(now()+IST).getUTCFullYear(),ml=db.letters.find(l=>l.ownerId===meId&&l.year===yy);
+  if(!isDec31())a.append(el('p','muted',`The writing desk opens on ${fmt(nextDec31())}. Letters can only be written, sealed or edited on 31 December.`));
+  else if(!ml||ml.status==='draft'){const wb=el('button',null,ml?`Continue my ${yy} letter`:`Write my ${yy} letter`);wb.onclick=()=>{current=null;go('write')};a.append(wb)}
+  else a.append(el('p','muted',`Your ${yy} letter is sealed.`));
+  const mine=db.letters;
+  const years=[...new Set(mine.map(l=>l.year))].sort((p,q)=>q-p);
+  if(!years.length)a.append(el('p','muted','No letters yet.'));
+  years.forEach(y=>{
+    a.append(el('h3',null,String(y)));
+    mine.filter(l=>l.year===y).forEach(l=>{
+      const st=status(l),c=el('div','card row');
+      const t=el('div');t.append(el('b',null,l.title||'Untitled'));
+      t.append(el('div','muted',`by ${l.owner} · written ${fmt(l.created)} · opens ${fmt(openingFor(l.year))}`));
+      const b=el('span','badge '+st,st);b.style.flex='0 0 auto';
+      const act=el('button',st==='Opened'?null:'ghost',st==='Opened'?'Read':st==='Draft'?'Continue':'Locked');
+      act.style.flex='0 0 auto';act.disabled=st==='Locked';
+      act.onclick=()=>{current=l.id;go(st==='Draft'?'write':'read')};
+      c.append(t,b,act);
+      if(canEdit(l)){const ed=el('button','ghost','Edit');ed.style.flex='0 0 auto';ed.onclick=()=>{current=l.id;go('write')};c.append(ed)}
+      a.append(c);
+    });
+  });
+}
+function read(a){
+  const L=db.letters.find(x=>x.id===current);
+  if(!L||L.status!=='sealed'||now()<L.opening)return go('archive');
+  const r=el('div','row');const p=el('button',null,'Download as PDF');p.onclick=()=>window.print();
+  const b=el('button','ghost','Back');b.onclick=()=>go('archive');r.append(b,p);a.append(r,sheet(L),el('p','muted center','In the print dialog choose "Save as PDF", A4, no margins.'));
+}
+(async()=>{await syncTime();await fauth.authStateReady();if(fauth.currentUser){if(!await enter())go('home')}else go('home')})();
+</script>
+</body>
+</html>
+
